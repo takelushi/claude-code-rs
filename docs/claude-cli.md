@@ -182,12 +182,21 @@ Relevant to `--print` mode but not yet implemented as builder methods. All of th
 | `--verbose` | Explicit verbose mode (auto-added for stream-json) |
 | `--debug` | Enable debug mode with optional category filtering |
 | `--debug-file` | Write debug logs to a specific file path |
+| `--autocompact` | Auto-compact window size (`auto` or at least 100k tokens) |
+| `--fallback-model` (multiple) | Now accepts comma-separated ordered list (passed through as a string) |
+| `--forward-subagent-text` | Forward subagent text/thinking blocks with `parent_tool_use_id` (stream-json) |
+| `--permission-prompts` | Who answers permission prompts (`host` or `none`) |
+| `--prompt-suggestions` | Emit predicted next-prompt suggestions |
+| `--restricted` | Remove code-running tools and ignore user/project/local settings |
+| `--safe-mode` | Disable all customizations (CLAUDE.md, skills, plugins, hooks, MCP, ...) |
+| `--system-prompt-snapshot` | Record/reuse the system prompt per conversation (`on`/`off`) |
+| `--plugin-url` | Fetch a plugin .zip from a URL for this session |
 
 ### Interactive-Only (Not Applicable)
 
 These options are for interactive CLI sessions and do not apply to `--print` mode:
 
-`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`
+`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`, `--ax-screen-reader`, `--bg`/`--background`, `--cloud`, `--desktop`, `--environment`, `--remote-control`, `--teleport`
 
 ### Managed Internally
 
@@ -198,6 +207,13 @@ The following options are injected automatically by the library. Do not pass the
 | `--print` | Always |
 | `--output-format` | Always (`json` for `ask`, `stream-json` for `ask_stream`) |
 | `--verbose` | Automatically added when using `ask_stream` |
+
+### Changes in CLI v2.1.337
+
+- `--effort` gained `xhigh` (`effort::XHIGH`).
+- `--permission-mode` choices now list `manual` instead of `default` (`permission_mode::MANUAL`); `default` constant is kept for older CLIs.
+- `--agents` accepts a JSON string or, with `--print`, a file path.
+- New subcommands (`accept-program`, `attach`, `gateway`, `import`, `logs`, `purge`, `respawn`, `rm`, `stop`, `ultrareview`) are not applicable to this library.
 
 ## Updating for New CLI Versions
 
