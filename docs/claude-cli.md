@@ -130,7 +130,7 @@ The library addresses this by using a `ChildGuard` RAII wrapper in `ask_stream` 
 
 ## CLI Option Support Status
 
-Classification of all `claude` CLI options as of v2.1.92. The library operates in `--print` mode only.
+Classification of all `claude` CLI options as of v2.1.346. The library operates in `--print` mode only.
 
 ### Supported
 
@@ -182,12 +182,21 @@ Relevant to `--print` mode but not yet implemented as builder methods. All of th
 | `--verbose` | Explicit verbose mode (auto-added for stream-json) |
 | `--debug` | Enable debug mode with optional category filtering |
 | `--debug-file` | Write debug logs to a specific file path |
+| `--allow-account-switch` | Let the current account continue a session started with another account (`--print` only) |
+| `--autocompact` | Auto-compact window size (`auto` or at least 100k tokens) |
+| `--forward-subagent-text` | Forward subagent text/thinking blocks with `parent_tool_use_id` (`--print` + `stream-json`) |
+| `--permission-prompts` | Who answers permission prompts in `--print` mode (`host` or `none`) |
+| `--prompt-suggestions` | Emit `prompt_suggestion` messages after each turn |
+| `--restricted` | Restricted mode: removes code-running tools and ignores user/project/local settings |
+| `--safe-mode` | Start with all customizations disabled |
+| `--system-prompt-snapshot` | Record the system prompt once per conversation (`on`/`off`) |
+| `--plugin-url` | Fetch a plugin .zip from a URL for this session |
 
 ### Interactive-Only (Not Applicable)
 
 These options are for interactive CLI sessions and do not apply to `--print` mode:
 
-`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`
+`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`, `--bg`/`--background`, `--ax-screen-reader`, `--cloud`, `--desktop`, `--environment`, `--remote-control`, `--teleport`
 
 ### Managed Internally
 
@@ -198,6 +207,14 @@ The following options are injected automatically by the library. Do not pass the
 | `--print` | Always |
 | `--output-format` | Always (`json` for `ask`, `stream-json` for `ask_stream`) |
 | `--verbose` | Automatically added when using `ask_stream` |
+
+### Changes in v2.1.346
+
+- `--effort` accepts `xhigh` (constant `effort::XHIGH`)
+- `--permission-mode` choice `default` was renamed `manual` (constant `permission_mode::MANUAL`; `DEFAULT` retained)
+- `--mcp-debug` (deprecated) no longer appears in `--help`
+- `--agents` now also accepts a file path with `--print`
+- New subcommands (`attach`, `logs`, `stop`, `rm`, `respawn`, `gateway`, `import`, `purge`, `ultrareview`, `accept-program`) are interactive/management only and not applicable
 
 ## Updating for New CLI Versions
 
