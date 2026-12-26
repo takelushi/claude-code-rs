@@ -130,7 +130,7 @@ The library addresses this by using a `ChildGuard` RAII wrapper in `ask_stream` 
 
 ## CLI Option Support Status
 
-Classification of all `claude` CLI options as of v2.1.92. The library operates in `--print` mode only.
+Classification of all `claude` CLI options as of v2.1.358. The library operates in `--print` mode only.
 
 ### Supported
 
@@ -182,12 +182,24 @@ Relevant to `--print` mode but not yet implemented as builder methods. All of th
 | `--verbose` | Explicit verbose mode (auto-added for stream-json) |
 | `--debug` | Enable debug mode with optional category filtering |
 | `--debug-file` | Write debug logs to a specific file path |
+| `--allow-account-switch` | Let current sign-in continue a session started with another account |
+| `--autocompact` | Auto-compact window size |
+| `--forward-subagent-text` | Forward subagent text/thinking blocks (stream-json only) |
+| `--permission-prompts` | Who answers permission prompts (`host` or `none`) |
+| `--prompt-suggestions` | Emit predicted next-prompt suggestions |
+| `--restricted` | Restricted mode (removes code-running tools, ignores settings files) |
+| `--safe-mode` | Start with all customizations disabled |
+| `--system-prompt-snapshot` | Record/reuse the system prompt per conversation (`on`/`off`) |
+| `--plugin-url` | Fetch a plugin .zip from a URL for this session |
+| `--exclude-dynamic-system-prompt-sections` | Move per-machine prompt sections into the first user message |
 
 ### Interactive-Only (Not Applicable)
 
 These options are for interactive CLI sessions and do not apply to `--print` mode:
 
-`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`
+`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`, `--ax-screen-reader`, `--bg`/`--background`, `--cloud`, `--desktop`, `--environment`, `--remote-control`, `--teleport`
+
+Removed in newer CLI versions: `--mcp-debug` (was deprecated). Value changes: `--effort` gained `xhigh`; `--permission-mode` gained `manual` (and no longer lists `default`). The library does not validate these values (see `effort` / `permission_mode` constant modules).
 
 ### Managed Internally
 
