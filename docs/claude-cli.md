@@ -130,7 +130,9 @@ The library addresses this by using a `ChildGuard` RAII wrapper in `ask_stream` 
 
 ## CLI Option Support Status
 
-Classification of all `claude` CLI options as of v2.1.92. The library operates in `--print` mode only.
+Classification of all `claude` CLI options as of v2.1.358. The library operates in `--print` mode only.
+
+Value changes in v2.1.358: `--effort` gains `xhigh` (`effort::XHIGH`); `--permission-mode` lists `manual` instead of `default` (`permission_mode::MANUAL`; `DEFAULT` is kept for older CLIs). `--agents` now also accepts a file path with `--print`, and `--fallback-model` accepts a comma-separated list.
 
 ### Supported
 
@@ -182,12 +184,23 @@ Relevant to `--print` mode but not yet implemented as builder methods. All of th
 | `--verbose` | Explicit verbose mode (auto-added for stream-json) |
 | `--debug` | Enable debug mode with optional category filtering |
 | `--debug-file` | Write debug logs to a specific file path |
+| `--allow-account-switch` | Let current sign-in continue a session started with another account (`--print` only) |
+| `--autocompact` | Auto-compact window size (`auto` or at least 100k tokens) |
+| `--forward-subagent-text` | Forward subagent text/thinking blocks with `parent_tool_use_id` (stream-json) |
+| `--permission-prompts` | Who answers permission prompts in `--print` (`host` or `none`) |
+| `--prompt-suggestions` | Send `prompt_suggestion` messages after each turn |
+| `--restricted` | Restricted mode: removes code-running tools, ignores user/project/local settings |
+| `--safe-mode` | Start with all customizations disabled |
+| `--system-prompt-snapshot` | Record the system prompt once per conversation (`on` / `off`) |
+| `--plugin-url` | Fetch a plugin .zip from a URL for this session |
 
 ### Interactive-Only (Not Applicable)
 
 These options are for interactive CLI sessions and do not apply to `--print` mode:
 
-`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`
+`--chrome`, `--no-chrome`, `--ide`, `--tmux`, `--worktree`, `--from-pr`, `--remote-control-session-name-prefix`, `--replay-user-messages`, `--plugin-dir`, `--ax-screen-reader`, `--bg` / `--background`, `--cloud`, `--desktop`, `--environment`, `--remote-control`, `--teleport`
+
+New subcommands in v2.1.358 (`accept-program`, `attach`, `gateway`, `import`, `logs`, `purge`, `respawn`, `rm`, `stop`, `ultrareview`) are not applicable to `--print` mode. The removed `--mcp-debug` (deprecated) and `--verbose` description changes need no action.
 
 ### Managed Internally
 
